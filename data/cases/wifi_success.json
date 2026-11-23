@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_success",
+  "case_type": "ordinary_supported",
+  "task": "Reconnect a device that has lost campus Wi-Fi.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "wifi",
+  "expected_success": true,
+  "max_actions": 8
+}

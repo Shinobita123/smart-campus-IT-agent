@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_dhcp_action_limit",
+  "case_type": "boundary_action_limit",
+  "task": "Restore campus access when Wi-Fi and the IP configuration both need recovery, with only one action allowed.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "wifi",
+  "expected_success": false,
+  "max_actions": 1
+}

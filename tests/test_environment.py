@@ -8,7 +8,8 @@ class EnvironmentTests(unittest.TestCase):
         environment = SimulatedNetwork(NetworkState(dns_working=False))
         self.assertFalse(environment.observe()["dns_working"])
         self.assertEqual(
-            environment.available_actions(), ["repair_dns", "reset_network_stack"]
+            environment.available_actions(),
+            ["repair_dns", "switch_dns_server", "reset_network_stack"],
         )
 
     def test_downstream_percepts_are_unknown_without_wifi(self):
@@ -39,8 +40,16 @@ class EnvironmentTests(unittest.TestCase):
         record = environment.step("repair_dns")
         self.assertTrue(record["valid"])
         self.assertFalse(record["effect_applied"])
+        self.assertIn("switch_dns_server", environment.available_actions())
         self.assertIn("reset_network_stack", environment.available_actions())
         self.assertNotIn("repair_dns", environment.available_actions())
+
+    def test_alternate_dns_action_repairs_the_simulated_fault(self):
+        environment = SimulatedNetwork(NetworkState(dns_working=False))
+        record = environment.step("switch_dns_server")
+        self.assertEqual(record["cost"], 2)
+        self.assertTrue(record["effect_applied"])
+        self.assertTrue(environment.verify()["passed"])
 
     def test_invalid_action_is_rejected(self):
         environment = SimulatedNetwork(NetworkState(dns_working=False))

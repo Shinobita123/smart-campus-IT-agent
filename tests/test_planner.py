@@ -17,6 +17,17 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(plan.cost, 1)
         self.assertGreater(plan.expanded_states, 0)
 
+    def test_ucs_selects_alternate_dns_after_cheapest_action_was_tried(self):
+        environment = SimulatedNetwork(NetworkState(dns_working=False))
+        plan = uniform_cost_search(
+            environment.observe(),
+            "dns",
+            environment.available_actions(),
+            attempted_actions={"repair_dns"},
+        )
+        self.assertEqual(plan.actions, ("switch_dns_server",))
+        self.assertEqual(plan.cost, 2)
+
     def test_ucs_chooses_direct_wifi_repair_with_partial_percepts(self):
         environment = SimulatedNetwork(NetworkState(wifi_connected=False))
         plan = uniform_cost_search(
@@ -51,7 +62,11 @@ class PlannerTests(unittest.TestCase):
             environment.observe(),
             "dns",
             environment.available_actions(),
-            attempted_actions={"repair_dns", "reset_network_stack"},
+            attempted_actions={
+                "repair_dns",
+                "switch_dns_server",
+                "reset_network_stack",
+            },
         )
         self.assertEqual(plan.status, "no_plan")
 

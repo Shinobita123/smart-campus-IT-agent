@@ -35,15 +35,33 @@ class AgentTests(unittest.TestCase):
         result = TroubleshootingAgent().run(
             "Fix DNS.",
             NetworkState(dns_working=False),
-            failed_actions=["repair_dns", "reset_network_stack"],
+            failed_actions=[
+                "repair_dns",
+                "switch_dns_server",
+                "reset_network_stack",
+            ],
         )
         self.assertEqual(result["terminal_status"], "recovery_failed")
         self.assertFalse(result["task_success"])
         self.assertEqual(
-            result["actions_taken"], ["repair_dns", "reset_network_stack"]
+            result["actions_taken"],
+            ["repair_dns", "switch_dns_server", "reset_network_stack"],
         )
-        self.assertEqual(result["total_action_cost"], 6)
+        self.assertEqual(result["total_action_cost"], 8)
         self.assertFalse(result["verification"]["passed"])
+
+    def test_new_dns_recovery_fallback_resolves_previous_failure(self):
+        result = TroubleshootingAgent().run(
+            "Fix DNS.",
+            NetworkState(dns_working=False),
+            failed_actions=["repair_dns", "reset_network_stack"],
+        )
+        self.assertEqual(result["terminal_status"], "success")
+        self.assertTrue(result["task_success"])
+        self.assertEqual(
+            result["actions_taken"], ["repair_dns", "switch_dns_server"]
+        )
+        self.assertEqual(result["total_action_cost"], 3)
 
     def test_multiple_faults_are_rejected_without_actions(self):
         result = TroubleshootingAgent().run(
@@ -53,6 +71,15 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["terminal_status"], "unsupported_multiple_faults")
         self.assertFalse(result["task_success"])
         self.assertEqual(result["action_count"], 0)
+
+    def test_action_limit_terminates_with_partial_network_recovery(self):
+        result = TroubleshootingAgent(max_actions=1).run(
+            "Restore Wi-Fi and DHCP with one allowed action.",
+            NetworkState(wifi_connected=False, valid_ip=False),
+        )
+        self.assertEqual(result["terminal_status"], "action_limit")
+        self.assertFalse(result["task_success"])
+        self.assertEqual(result["actions_taken"], ["reconnect_wifi"])
 
     def test_empty_task_is_unsupported(self):
         result = TroubleshootingAgent().run(" ", NetworkState())

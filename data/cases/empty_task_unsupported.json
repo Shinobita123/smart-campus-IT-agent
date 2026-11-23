@@ -1,0 +1,16 @@
+{
+  "case_id": "empty_task_unsupported",
+  "case_type": "unsupported_input_boundary",
+  "task": "",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "invalid_input",
+  "expected_success": false,
+  "max_actions": 8
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "dhcp_success",
+  "case_type": "ordinary_supported",
+  "task": "Renew a valid campus-network IP address after Wi-Fi connects but DHCP fails.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "dhcp_ip",
+  "expected_success": true,
+  "max_actions": 8
+}

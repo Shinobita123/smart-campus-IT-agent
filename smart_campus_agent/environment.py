@@ -34,6 +34,7 @@ class SimulatedNetwork:
         "renew_dhcp": 1,
         "restore_gateway": 2,
         "repair_dns": 1,
+        "switch_dns_server": 2,
         "restore_internet": 4,
         "reset_network_stack": 5,
     }
@@ -43,6 +44,7 @@ class SimulatedNetwork:
         "renew_dhcp": "Request a valid simulated IP configuration.",
         "restore_gateway": "Restore simulated gateway reachability.",
         "repair_dns": "Restore simulated DNS resolution.",
+        "switch_dns_server": "Use an alternate simulated campus DNS resolver.",
         "restore_internet": "Restore simulated upstream Internet access.",
         "reset_network_stack": "Reset local simulated network settings.",
     }
@@ -52,6 +54,7 @@ class SimulatedNetwork:
         "renew_dhcp": {"valid_ip": True},
         "restore_gateway": {"gateway_reachable": True},
         "repair_dns": {"dns_working": True},
+        "switch_dns_server": {"dns_working": True},
         "restore_internet": {"internet_available": True},
         # A local reset does not repair an upstream Internet outage.
         "reset_network_stack": {
@@ -110,6 +113,7 @@ class SimulatedNetwork:
             actions.append("restore_gateway")
         if state.gateway_reachable and not state.dns_working:
             actions.append("repair_dns")
+            actions.append("switch_dns_server")
         if state.gateway_reachable and not state.internet_available:
             actions.append("restore_internet")
 

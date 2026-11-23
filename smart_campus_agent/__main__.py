@@ -5,7 +5,14 @@ import json
 from pathlib import Path
 
 from .agent import TroubleshootingAgent
-from .baseline import load_case, run_baseline, write_jsonl, write_summary
+from .baseline import (
+    CANONICAL_BASELINE_COMMAND,
+    CANONICAL_EVALUATION_COMMAND,
+    load_case,
+    run_baseline,
+    write_jsonl,
+    write_summary,
+)
 from .environment import NetworkState
 
 
@@ -31,6 +38,14 @@ def main() -> int:
     baseline_parser.add_argument("--output", required=True, help="raw JSONL results path")
     baseline_parser.add_argument("--summary", required=True, help="summary JSON path")
 
+    evaluation_parser = commands.add_parser(
+        "evaluate", help="run retained evaluation cases and compare with U0"
+    )
+    evaluation_parser.add_argument("--cases", required=True, help="evaluation manifest JSON")
+    evaluation_parser.add_argument("--output", required=True, help="raw JSONL results path")
+    evaluation_parser.add_argument("--summary", required=True, help="summary JSON path")
+    evaluation_parser.add_argument("--compare", required=True, help="retained U0 JSONL results")
+
     args = parser.parse_args()
     if args.command == "run":
         case = load_case(args.case)
@@ -43,7 +58,13 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0
 
-    records, summary = run_baseline(args.cases)
+    command = (
+        CANONICAL_BASELINE_COMMAND
+        if args.command == "baseline"
+        else CANONICAL_EVALUATION_COMMAND
+    )
+    compare_path = args.compare if args.command == "evaluate" else None
+    records, summary = run_baseline(args.cases, command, compare_path)
     write_jsonl(args.output, records)
     write_summary(args.summary, summary)
     print(json.dumps(summary, ensure_ascii=True, indent=2))

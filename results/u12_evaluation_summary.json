@@ -1,0 +1,108 @@
+{
+  "baseline_id": "u0-hw12-revised-agent",
+  "case_count": 9,
+  "metrics": {
+    "diagnostic_accuracy": 1.0,
+    "resolution_success_rate": 0.6666666666666666,
+    "valid_action_rate": 1.0,
+    "action_effectiveness_rate": 0.875,
+    "average_action_cost_per_case": 1.4444444444444444,
+    "verification_accuracy": 1.0,
+    "average_actions_per_case": 0.8888888888888888,
+    "average_search_states_expanded": 0.8888888888888888
+  },
+  "totals": {
+    "successful_cases": 6,
+    "diagnoses_correct": 9,
+    "valid_actions": 8,
+    "actions_selected": 8,
+    "total_action_cost": 13,
+    "verification_results_correct": 9,
+    "effectful_actions": 7,
+    "search_states_expanded": 8
+  },
+  "metric_definitions": {
+    "diagnostic_accuracy": "correct first diagnosis / all cases",
+    "resolution_success_rate": "cases meeting verified connectivity goal / all cases",
+    "valid_action_rate": "valid executed actions / all executed actions",
+    "action_effectiveness_rate": "actions that changed the simulated state / all executed actions",
+    "average_action_cost_per_case": "sum of action costs / all cases, including zero-action cases",
+    "verification_accuracy": "terminal verification matching evaluator ground truth / all cases",
+    "average_actions_per_case": "executed actions / all cases; lower is more efficient when success is maintained",
+    "average_search_states_expanded": "UCS states expanded / all cases; lower is less search effort"
+  },
+  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl",
+  "evidence_note": "Each JSONL record retains the exact case input, full raw result, and execution trace.",
+  "baseline_comparison": {
+    "matched_case_count": 3,
+    "matched_cases": [
+      {
+        "case_id": "dns_recovery_failure",
+        "agent_input_unchanged": true,
+        "baseline_terminal_status": "recovery_failed",
+        "revised_terminal_status": "success",
+        "baseline_success": false,
+        "revised_success": true,
+        "baseline_action_count": 2,
+        "revised_action_count": 2,
+        "baseline_action_cost": 6,
+        "revised_action_cost": 3
+      },
+      {
+        "case_id": "dns_success",
+        "agent_input_unchanged": true,
+        "baseline_terminal_status": "success",
+        "revised_terminal_status": "success",
+        "baseline_success": true,
+        "revised_success": true,
+        "baseline_action_count": 1,
+        "revised_action_count": 1,
+        "baseline_action_cost": 1,
+        "revised_action_cost": 1
+      },
+      {
+        "case_id": "multiple_faults_unsupported",
+        "agent_input_unchanged": true,
+        "baseline_terminal_status": "unsupported_multiple_faults",
+        "revised_terminal_status": "unsupported_multiple_faults",
+        "baseline_success": false,
+        "revised_success": false,
+        "baseline_action_count": 0,
+        "revised_action_count": 0,
+        "baseline_action_cost": 0,
+        "revised_action_cost": 0
+      }
+    ],
+    "baseline_metrics_on_matched_cases": {
+      "diagnostic_accuracy": 1.0,
+      "resolution_success_rate": 0.3333333333333333,
+      "valid_action_rate": 1.0,
+      "action_effectiveness_rate": 0.3333333333333333,
+      "average_action_cost_per_case": 2.3333333333333335,
+      "verification_accuracy": 1.0,
+      "average_actions_per_case": 1.0,
+      "average_search_states_expanded": 1.0
+    },
+    "revised_metrics_on_matched_cases": {
+      "diagnostic_accuracy": 1.0,
+      "resolution_success_rate": 0.6666666666666666,
+      "valid_action_rate": 1.0,
+      "action_effectiveness_rate": 0.6666666666666666,
+      "average_action_cost_per_case": 1.3333333333333333,
+      "verification_accuracy": 1.0,
+      "average_actions_per_case": 1.0,
+      "average_search_states_expanded": 1.0
+    },
+    "delta_revised_minus_baseline": {
+      "diagnostic_accuracy": 0.0,
+      "resolution_success_rate": 0.3333333333333333,
+      "valid_action_rate": 0.0,
+      "action_effectiveness_rate": 0.3333333333333333,
+      "average_action_cost_per_case": -1.0000000000000002,
+      "verification_accuracy": 0.0,
+      "average_actions_per_case": 0.0,
+      "average_search_states_expanded": 0.0
+    },
+    "comparison_note": "Task text, initial environment state, injected failures, and action limit match for every paired case. The revised evaluator expects DNS recovery success because the new alternate-DNS action is now available."
+  }
+}

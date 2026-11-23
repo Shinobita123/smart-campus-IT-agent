@@ -1,0 +1,16 @@
+{
+  "case_id": "internet_success",
+  "case_type": "ordinary_supported",
+  "task": "Restore upstream Internet access when Wi-Fi, IP, gateway, and DNS checks pass.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": false
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "internet",
+  "expected_success": true,
+  "max_actions": 8
+}

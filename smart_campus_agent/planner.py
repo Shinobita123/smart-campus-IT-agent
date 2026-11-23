@@ -50,6 +50,7 @@ def _available_for_percepts(
         actions.append("restore_gateway")
     if gateway is True and state["dns_working"] is False:
         actions.append("repair_dns")
+        actions.append("switch_dns_server")
     if gateway is True and state["internet_available"] is False:
         actions.append("restore_internet")
 

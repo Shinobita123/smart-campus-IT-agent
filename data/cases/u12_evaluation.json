@@ -1,0 +1,15 @@
+{
+  "evaluation_id": "u0-hw12-revised-agent",
+  "description": "Nine retained deterministic environment cases covering all five supported single faults, the U0 recovery comparison, action limit, simultaneous faults, and invalid task input.",
+  "cases": [
+    "data/cases/dns_success.json",
+    "data/cases/wifi_success.json",
+    "data/cases/dhcp_success.json",
+    "data/cases/gateway_success.json",
+    "data/cases/internet_success.json",
+    "data/cases/dns_alternate_recovery.json",
+    "data/cases/multiple_faults_unsupported.json",
+    "data/cases/wifi_dhcp_action_limit.json",
+    "data/cases/empty_task_unsupported.json"
+  ]
+}
