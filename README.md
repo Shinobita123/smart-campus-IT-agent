@@ -27,10 +27,10 @@ Run one representative supported DNS case:
 Run the retained U0-HW-12 evaluation and compare the three paired cases against U0-HW-11:
 
 ```powershell
-.\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl
+.\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json
 ```
 
-The evaluation manifest points to nine exact JSON inputs. JSONL output retains each input, raw agent result, and full execution trace. The summary retains aggregate metrics and the paired baseline comparison. `results/u0_baseline.jsonl` is the archived pre-refinement result; do not overwrite it with the revised code.
+The evaluation manifest points to nine exact JSON inputs. JSONL output retains each input, raw agent result, and full execution trace. The summary retains aggregate metrics and the paired baseline comparison. `results/u0_baseline.json` is the archived pre-refinement result; do not overwrite it with the revised code.
 
 ## Agent path
 
