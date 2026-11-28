@@ -6,8 +6,6 @@ from pathlib import Path
 
 from .agent import TroubleshootingAgent
 from .baseline import (
-    CANONICAL_BASELINE_COMMAND,
-    CANONICAL_EVALUATION_COMMAND,
     load_case,
     run_baseline,
     write_jsonl,
@@ -58,12 +56,22 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=True, indent=2))
         return 0
 
-    command = (
-        CANONICAL_BASELINE_COMMAND
-        if args.command == "baseline"
-        else CANONICAL_EVALUATION_COMMAND
-    )
+    command_parts = [
+        ".\\.venv\\Scripts\\python.exe",
+        "-m",
+        "smart_campus_agent",
+        args.command,
+        "--cases",
+        args.cases,
+        "--output",
+        args.output,
+        "--summary",
+        args.summary,
+    ]
     compare_path = args.compare if args.command == "evaluate" else None
+    if compare_path is not None:
+        command_parts.extend(["--compare", compare_path])
+    command = " ".join(command_parts)
     records, summary = run_baseline(args.cases, command, compare_path)
     write_jsonl(args.output, records)
     write_summary(args.summary, summary)

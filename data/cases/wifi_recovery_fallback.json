@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_recovery_fallback",
+  "case_type": "recovery_failure_then_fallback",
+  "task": "Restore Wi-Fi when the normal reconnection attempt fails.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["reconnect_wifi"],
+  "expected_diagnosis": "wifi",
+  "expected_success": true,
+  "max_actions": 8
+}

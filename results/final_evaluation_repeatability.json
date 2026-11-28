@@ -1,0 +1,8 @@
+{
+  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/final_evaluation.json --output results/final_evaluation.jsonl --summary results/final_evaluation_summary.json --compare results/u0_baseline.jsonl",
+  "raw_sha256_first": "27DAC8D2CC8EA9EDB367C5D61846107386C577A378C7798834CC443014E2EDC9",
+  "raw_sha256_second": "27DAC8D2CC8EA9EDB367C5D61846107386C577A378C7798834CC443014E2EDC9",
+  "summary_sha256_first": "68274C58E42FCF1E065C1848032AB4D8AAFB0E620864670D09F506EF0FEC98AB",
+  "summary_sha256_second": "68274C58E42FCF1E065C1848032AB4D8AAFB0E620864670D09F506EF0FEC98AB",
+  "identical": true
+}

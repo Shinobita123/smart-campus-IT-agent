@@ -1,0 +1,16 @@
+{
+  "case_id": "dhcp_all_recovery_failed",
+  "case_type": "single_fault_all_recovery_failed",
+  "task": "Restore a valid IP configuration when DHCP renewal and local stack reset fail.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["renew_dhcp", "reset_network_stack"],
+  "expected_diagnosis": "dhcp_ip",
+  "expected_success": false,
+  "max_actions": 8
+}

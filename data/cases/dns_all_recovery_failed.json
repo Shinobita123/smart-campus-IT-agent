@@ -1,0 +1,16 @@
+{
+  "case_id": "dns_all_recovery_failed",
+  "case_type": "unsuccessful_recovery",
+  "task": "Restore DNS when every available local DNS recovery attempt fails.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": false,
+    "internet_available": true
+  },
+  "failed_actions": ["repair_dns", "switch_dns_server", "reset_network_stack"],
+  "expected_diagnosis": "dns",
+  "expected_success": false,
+  "max_actions": 8
+}

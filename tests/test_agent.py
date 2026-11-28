@@ -81,6 +81,28 @@ class AgentTests(unittest.TestCase):
         self.assertFalse(result["task_success"])
         self.assertEqual(result["actions_taken"], ["reconnect_wifi"])
 
+    def test_replans_through_newly_visible_dhcp_fault(self):
+        result = TroubleshootingAgent().run(
+            "Restore Wi-Fi and the IP configuration that becomes observable after reconnecting.",
+            NetworkState(wifi_connected=False, valid_ip=False),
+        )
+        self.assertEqual(result["terminal_status"], "success")
+        self.assertTrue(result["task_success"])
+        self.assertEqual(result["first_diagnosis"], "wifi")
+        self.assertEqual(result["actions_taken"], ["reconnect_wifi", "renew_dhcp"])
+        self.assertEqual(result["total_action_cost"], 2)
+
+    def test_failed_upstream_action_ends_as_recovery_failed(self):
+        result = TroubleshootingAgent().run(
+            "Restore upstream Internet access.",
+            NetworkState(internet_available=False),
+            failed_actions=["restore_internet"],
+        )
+        self.assertEqual(result["terminal_status"], "recovery_failed")
+        self.assertFalse(result["task_success"])
+        self.assertEqual(result["actions_taken"], ["restore_internet"])
+        self.assertFalse(result["verification"]["passed"])
+
     def test_empty_task_is_unsupported(self):
         result = TroubleshootingAgent().run(" ", NetworkState())
         self.assertEqual(result["terminal_status"], "unsupported_input")

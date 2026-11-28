@@ -1,0 +1,16 @@
+{
+  "case_id": "dhcp_recovery_fallback",
+  "case_type": "recovery_failure_then_fallback",
+  "task": "Restore a valid campus IP configuration when the DHCP renewal attempt fails.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["renew_dhcp"],
+  "expected_diagnosis": "dhcp_ip",
+  "expected_success": true,
+  "max_actions": 8
+}

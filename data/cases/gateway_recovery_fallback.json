@@ -1,0 +1,16 @@
+{
+  "case_id": "gateway_recovery_fallback",
+  "case_type": "recovery_failure_then_fallback",
+  "task": "Restore the gateway after its normal recovery action has no effect.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": false,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["restore_gateway"],
+  "expected_diagnosis": "gateway",
+  "expected_success": true,
+  "max_actions": 8
+}

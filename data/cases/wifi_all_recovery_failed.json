@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_all_recovery_failed",
+  "case_type": "single_fault_all_recovery_failed",
+  "task": "Restore Wi-Fi when both reconnection and local stack reset fail.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["reconnect_wifi", "reset_network_stack"],
+  "expected_diagnosis": "wifi",
+  "expected_success": false,
+  "max_actions": 8
+}

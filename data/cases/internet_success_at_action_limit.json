@@ -1,0 +1,16 @@
+{
+  "case_id": "internet_success_at_action_limit",
+  "case_type": "single_fault_action_budget_boundary",
+  "task": "Restore the Internet with exactly one action available.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": false
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "internet",
+  "expected_success": true,
+  "max_actions": 1
+}

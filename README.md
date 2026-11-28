@@ -1,111 +1,148 @@
 # Smart Campus IT Troubleshooting Agent
 
-An offline, deterministic campus-network agent using the approved propositional-logic diagnosis and Uniform Cost Search (UCS) strategy. The simulated environment supports five single-fault categories and never calls a live network service.
+An offline, deterministic agent prototype for helping university students understand and troubleshoot simulated campus-network failures. It diagnoses Wi-Fi, DHCP/IP, gateway, DNS, and upstream Internet conditions, selects permitted simulated recovery actions, and verifies the final state. It does not connect to campus networks or execute commands on student devices.
 
-## Setup
+## Intended use and decision boundary
 
-Requires Python 3.13. Runtime and tests use only the standard library.
+The intended user is a university student who needs an explanation and a guided response to a campus connectivity problem. The implemented system is a coursework simulator, not a live support tool. It can demonstrate diagnoses and recovery in five modeled fault categories. It does not handle arbitrary faults or direct changes to real devices, routers, or campus infrastructure.
+
+## PEAS
+
+| Element | Definition |
+|---|---|
+| Performance | Correct initial diagnosis; verified all-connectivity goal when the simulator permits recovery; valid actions; low simulated action cost; explicit terminal result for failure and unsupported input. |
+| Environment | Deterministic offline campus-network simulator with five Boolean facts, partially observable downstream checks, action costs, and configurable action failures. |
+| Actuators | `reconnect_wifi`, `renew_dhcp`, `restore_gateway`, `repair_dns`, `switch_dns_server`, `restore_internet`, and `reset_network_stack`. |
+| Sensors | Wi-Fi status, valid-IP check, gateway reachability, DNS result, Internet result, and the effect of the previous action. A downstream check is `null` if an upstream connection prevents the test. |
+
+## Agent and environment flow
+
+```text
+Task + initial state
+        |
+        v
+Simulated network --observe--> Percepts + available actions
+        ^                                  |
+        |                                  v
+State effects <-- Execute one action <-- UCS plan <-- Logic diagnosis
+        |                                  |
+        +------------- observe again ------+
+                           |
+                           v
+      Verify connectivity -> success or named terminal outcome
+```
+
+The agent uses propositional rules to diagnose one visible fault at a time. Uniform Cost Search (UCS) searches legal action effects and selects the plan with the lowest summed simulated cost. The application-controlled loop executes one action, records its effect, observes again, and replans. This strategy fits a small, finite environment with explicit facts, action preconditions, effects, and costs. Sequentially hidden faults can be diagnosed after an upstream repair reveals them. Two simultaneously visible faults are explicitly unsupported.
+
+The task string is checked for non-empty input and recorded for context; it is not parsed for meaning. Decisions come from the simulated percepts and action model, not a language model or live service.
+
+## Setup, run, tests, and final evaluation
+
+Requires Python 3.13. The application and tests use only the Python standard library.
+
+Create a virtual environment from the repository root:
 
 ```powershell
 python -m venv .venv
 ```
 
-## Exact commands
-
-Run deterministic tests:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Run one representative supported DNS case:
+Run a representative case:
 
 ```powershell
 .\.venv\Scripts\python.exe -m smart_campus_agent run --case data/cases/dns_success.json
 ```
 
-Run the retained U0-HW-12 evaluation and compare the three paired cases against U0-HW-11:
+Run the deterministic test suite:
 
 ```powershell
-.\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The evaluation manifest points to nine exact JSON inputs. JSONL output retains each input, raw agent result, and full execution trace. The summary retains aggregate metrics and the paired baseline comparison. `results/u0_baseline.json` is the archived pre-refinement result; do not overwrite it with the revised code.
+Run the retained final evaluation and the three-case paired comparison with U0-HW-11:
 
-## Agent path
+```powershell
+.\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/final_evaluation.json --output results/final_evaluation.jsonl --summary results/final_evaluation_summary.json --compare results/u0_baseline.jsonl
+```
 
-1. Load a task and simulator state.
-2. Observe Wi-Fi, IP, gateway, DNS, and Internet test results. A downstream test is `null` when an upstream connection prevents that test.
-3. Apply propositional rules to diagnose Wi-Fi, DHCP/IP, gateway, DNS, or Internet failure.
-4. Use UCS to search permitted actions by summed cost.
-5. Execute one action, record its cost and state effect, observe again, and replan. A failed action is not repeated.
-6. Verify all required connectivity facts and return a terminal status.
+The manifest contains 19 environment cases: three scenarios for each modeled single-fault category, plus cascading recovery, simultaneous faults, an action-budget boundary, and empty task input. Each JSONL row retains the exact input, raw result, and complete trace. `results/final_evaluation_repeatability.json` records byte-identical hashes from two consecutive runs with the same command. Representative traces are also available in the JSONL results.
 
-The trace exposes the agent's percepts, available actions, action costs/effects, diagnosis evidence, UCS plan and expanded states, before/after simulator state, verification, and terminal outcome. Scenario labels remain evaluator-only.
+## Final evaluation results
 
-## U0-HW-11 baseline and U0-HW-12 refinement
+Run date: November 27, 2026. The final set contains 19 cases: 11 with a reachable success objective and 8 configured for recovery failure, unsupported input, or an action-limit outcome. One solvable Internet case tests success with exactly one action available. The evaluator matched the expected diagnosis and terminal verification on all 19 cases.
 
-U0-HW-11 retained three cases. Its DNS recovery-failure case tried `repair_dns` (cost 1) and `reset_network_stack` (cost 5); both simulated effects failed. The task failed at total cost 6. This result motivated U0-HW-12's `switch_dns_server` action, an independent DNS recovery option with cost 2.
-
-The revised evaluation preserves the task, initial state, injected failures, and action limit for the three paired cases. The evaluator now expects success for the recovery case because the new action is available.
-
-| Measure on the 3 paired cases | U0-HW-11 | U0-HW-12 revised | Direction |
-|---|---:|---:|---|
-| Diagnostic accuracy | 3/3 (100%) | 3/3 (100%) | Higher is better |
-| Resolution success | 1/3 (33.3%) | 2/3 (66.7%) | Higher is better |
-| Valid action rate | 3/3 (100%) | 3/3 (100%) | Higher is better |
-| Action effectiveness | 1/3 (33.3%) | 2/3 (66.7%) | Higher is better |
-| Mean action cost per case | 2.33 | 1.33 | Lower is better when success holds |
-
-In the paired DNS recovery case, the revised agent uses `repair_dns` (cost 1, injected failure), then UCS selects `switch_dns_server` (cost 2) before the cost-5 reset. It succeeds at total cost 3 instead of failing at cost 6.
-
-## U0-HW-12 retained evaluation
-
-Run date: November 23, 2026. Nine deterministic environment cases cover each supported single fault, the paired DNS recovery case, simultaneous faults, an action limit, and empty task input.
-
-| Case | Diagnosis | Terminal status | Goal met | Actions | Cost |
-|---|---|---|---|---|---:|
+| Case | First diagnosis | Terminal status | Goal met | Actions | Cost |
+|---|---|---|---:|---|---:|
 | DNS success | DNS | `success` | Yes | `repair_dns` | 1 |
 | Wi-Fi success | Wi-Fi | `success` | Yes | `reconnect_wifi` | 1 |
 | DHCP success | DHCP/IP | `success` | Yes | `renew_dhcp` | 1 |
 | Gateway success | Gateway | `success` | Yes | `restore_gateway` | 2 |
 | Internet success | Internet | `success` | Yes | `restore_internet` | 4 |
 | DNS alternate recovery | DNS | `success` | Yes | `repair_dns`, `switch_dns_server` | 3 |
-| Multiple faults | Multiple faults | `unsupported_multiple_faults` | No | None | 0 |
-| Wi-Fi plus DHCP, one-action limit | Wi-Fi | `action_limit` | No | `reconnect_wifi` | 1 |
+| Wi-Fi recovery fallback | Wi-Fi | `success` | Yes | `reconnect_wifi`, `reset_network_stack` | 6 |
+| DHCP recovery fallback | DHCP/IP | `success` | Yes | `renew_dhcp`, `reset_network_stack` | 6 |
+| Gateway recovery fallback | Gateway | `success` | Yes | `restore_gateway`, `reset_network_stack` | 7 |
+| Wi-Fi, all recovery failed | Wi-Fi | `recovery_failed` | No | `reconnect_wifi`, `reset_network_stack` | 6 |
+| DHCP/IP, all recovery failed | DHCP/IP | `recovery_failed` | No | `renew_dhcp`, `reset_network_stack` | 6 |
+| Gateway, all recovery failed | Gateway | `recovery_failed` | No | `restore_gateway`, `reset_network_stack` | 7 |
+| DNS, all recovery failed | DNS | `recovery_failed` | No | `repair_dns`, `switch_dns_server`, `reset_network_stack` | 8 |
+| Internet recovery failed | Internet | `recovery_failed` | No | `restore_internet` | 4 |
+| Internet at one-action limit | Internet | `success` | Yes | `restore_internet` | 4 |
+| Wi-Fi then DHCP revealed | Wi-Fi | `success` | Yes | `reconnect_wifi`, `renew_dhcp` | 2 |
+| Simultaneous visible faults | Multiple faults | `unsupported_multiple_faults` | No | None | 0 |
+| Wi-Fi plus DHCP, one-action budget | Wi-Fi | `action_limit` | No | `reconnect_wifi` | 1 |
 | Empty task | Invalid input | `unsupported_input` | No | None | 0 |
 
-Aggregate: diagnostic accuracy 9/9 (100%); resolution success 6/9 (66.7%); valid action rate 8/8 (100%); action-effectiveness rate 7/8 (87.5%); mean action cost 13/9 (1.44 per case); verification accuracy 9/9 (100%); mean actions 8/9 (0.89 per case); mean UCS states expanded 8/9 (0.89 per case).
+### Measures
 
-## Measure definitions and interpretation
+| Measure | Result | Definition and direction |
+|---|---:|---|
+| Diagnostic accuracy | 19/19 = 100% | Correct first diagnosis or expected boundary label / all cases; higher is better. |
+| Verified task success | 11/19 = 57.9% | Goals reached and verified / all evaluation cases, including intentionally blocked and unsupported cases; higher is better. |
+| Success on cases configured to be solvable | 11/11 = 100% | Verified goals reached / cases whose expected outcome is success; higher is better. |
+| Valid action rate | 27/27 = 100% | Permitted executed actions / executed actions; higher is better. |
+| Action effectiveness | 13/27 = 48.1% | Actions that changed simulator state / executed actions; higher is better. Fourteen attempts were deliberately configured to fail. |
+| Mean action cost | 69/19 = 3.63 | Total synthetic cost / all cases, including zero-action cases; lower is better when success is maintained. |
+| Verification accuracy | 19/19 = 100% | Simulator verification agrees with expected outcome / cases; higher is better. |
+| Mean actions and UCS expansions | 27/19 = 1.42 each | Counts per case; lower indicates less work for comparable tasks. |
 
-- Diagnostic accuracy = correct first diagnosis or boundary label / all cases; higher is better.
-- Resolution success = cases meeting the verified all-connectivity goal / all cases; higher is better.
-- Valid action rate = permitted actions executed / all actions executed; higher is better. An allowed action may still have no effect.
-- Action effectiveness = actions that changed simulator state / all actions executed; higher is better.
-- Mean action cost = total assigned action cost / all cases, including zero-action cases; lower is better only when solution success is maintained.
-- Verification accuracy = final verification agreeing with scenario outcome / all cases; higher is better.
-- Search effort = UCS states expanded per case; lower is less search work for a comparable task.
+The project-definition targets were diagnostic accuracy >=90%, resolution success >=85%, valid action rate >=95%, and verification accuracy >=95%. The final sample meets the diagnosis, valid-action, and verification targets, but does not meet the all-case resolution target. The result is scoped to this deterministic simulator and its configured inputs.
 
-The U0-HW-12 evaluation was run twice from the same files. `results/u12_repeatability.json` records identical SHA-256 hashes for the two JSONL outputs and two summaries. There is no random component or live service, so no run-to-run variation was observed.
+The 15 single-fault cases form a three-case matrix per category: a standard repair, a fallback or one-action boundary, and a forced unsuccessful recovery. The four additional cases cover a cascading Wi-Fi/DHCP repair and unsupported or action-limit boundaries.
 
-## Limitations and provisional recommendation evidence
+| Single-fault category | Goal met | Mean synthetic cost per case | Effectful actions |
+|---|---:|---:|---:|
+| Wi-Fi | 2/3 | 4.33 | 2/5 = 40.0% |
+| DHCP/IP | 2/3 | 4.33 | 2/5 = 40.0% |
+| Gateway | 2/3 | 5.33 | 2/5 = 40.0% |
+| DNS | 2/3 | 4.00 | 2/6 = 33.3% |
+| Internet | 2/3 | 4.00 | 2/3 = 66.7% |
 
-The nine-case sample is small and deterministic. Each single-fault category has one ordinary success case; injected failures and action costs are simulator settings, not measured field reliability or student time. Multiple simultaneous faults are rejected. The action-limit and empty-input cases intentionally do not meet the task goal. High accuracy on these cases does not establish real-network reliability.
+### Baseline comparison
 
-- Use within a defined scope: evidence supports an offline coursework demonstration. All five single-fault examples succeeded, and the repeated evaluation was byte-stable.
-- Revise before broader use: the three unsuccessful/limited cases show current boundaries; expand to three cases per fault category, test varied action failures, and review costs.
-- Do not use for real student support yet: recovery actions only alter a simulator, with no live network validation or real-device safety checks.
+Three final cases preserve exactly the U0-HW-11 task text, initial state, injected failures, and action budget. Across those paired cases, resolution success changed from 1/3 (33.3%) to 2/3 (66.7%), action effectiveness from 1/3 to 2/3, and mean cost from 2.33 to 1.33 per case (-42.9%). The difference comes from `switch_dns_server`, added after both previous DNS recovery attempts failed. This small paired sample is not a direct comparison of the broader 19-case set.
 
-Provisional recommendation: revise before any use beyond the offline demonstration. A real-network deployment is not supported by this evaluation.
+## Representative traces
 
-## Final-completion plan through December 3
+- **Successful cascading recovery:** The first Wi-Fi percept is false, so downstream checks are `null`. The agent reconnects Wi-Fi at cost 1, observes `valid_ip=false`, diagnoses DHCP/IP, renews DHCP at cost 1, and verifies all five checks. Total cost: 2.
+- **Successful DNS fallback:** `repair_dns` is attempted at cost 1 but the injected failure leaves DNS false. The agent observes again, UCS selects `switch_dns_server` at cost 2, and verification succeeds. Total cost: 3.
+- **Unsuccessful DNS recovery:** The simulator rejects `repair_dns`, `switch_dns_server`, and `reset_network_stack`. All three are valid but ineffective; the agent stops as `recovery_failed` at cost 8 and verification remains false.
+- **Unsupported simultaneous faults:** DNS and Internet tests are both false while gateway is reachable. The logic returns `multiple_faults`, takes no action, and ends as `unsupported_multiple_faults`.
 
-Thanksgiving week has no project submission. Use it for any final implementation and case expansion, then reserve the remaining time for documentation, the final report, and presentation preparation.
+All execution data is retained in `results/final_evaluation.jsonl`. `results/u0_baseline.jsonl` preserves the original baseline. `results/final_evaluation_summary.json` contains measures and the paired comparison.
 
-1. Expand to 15 cases, three per fault category, including more than one symptom pattern and recovery-failure variants.
-2. Compare success, action effectiveness, cost, and search effort by category. Prioritize any category with a missed diagnosis or failed recovery; do not retune costs solely to improve the aggregate average.
-3. Keep multiple-fault behavior explicitly unsupported unless a tested rule and plan are added.
-4. Update the final report and presentation with the expanded evidence and choose the final recommendation in U0-HW-13.
+## Limitations, risks, and final recommendation
+
+The simulator has five fault facts, fixed costs, fixed recovery effects, and deterministic injected failures. It does not model real network timing, device variations, authentication, security policy, or campus infrastructure. A 19-case simulated sample cannot establish real-world reliability. Simultaneously visible faults remain unsupported. In addition, the agent's success depends on the available action catalogue and the simulator's assumptions.
+
+**Recommendation: `revise` before student-facing deployment.** The evidence supports continued use as an offline coursework demonstration: diagnosis is correct in 19/19 cases, valid actions in 27/27, and all 11 cases configured to be solvable reached the goal. The evidence does not support live deployment: all-case task success is 11/19, action effectiveness is reduced by 14 injected failures, simultaneous visible faults are unsupported, and no real network or device has been tested. Campus IT should not enable live actions or recommend this agent to students until representative campus cases, safe approved actions, multi-fault behavior, and real-environment validation have been added and evaluated. Until then, keep it in the offline simulator.
+
+## Repository evidence
+
+- Final inputs: `data/cases/final_evaluation.json` and the 19 referenced JSON files.
+- Raw results and traces: `results/final_evaluation.jsonl`.
+- Metrics and baseline comparison: `results/final_evaluation_summary.json`.
+- Repeatability hashes: `results/final_evaluation_repeatability.json`.
+- Deterministic tests: `tests/`.
+- Initial U0-HW-11 result: `results/u0_baseline.jsonl`.
 
 Repository: https://github.com/Shinobita123/smart-campus-IT-agent

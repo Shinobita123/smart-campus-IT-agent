@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_dhcp_cascading_success",
+  "case_type": "sequential_cascading_recovery",
+  "task": "Restore Wi-Fi and then recover the IP configuration that becomes testable afterward.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "wifi",
+  "expected_success": true,
+  "max_actions": 8
+}

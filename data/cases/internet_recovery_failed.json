@@ -1,0 +1,16 @@
+{
+  "case_id": "internet_recovery_failed",
+  "case_type": "unsuccessful_recovery",
+  "task": "Restore upstream Internet service when the only available upstream action fails.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": false
+  },
+  "failed_actions": ["restore_internet"],
+  "expected_diagnosis": "internet",
+  "expected_success": false,
+  "max_actions": 8
+}

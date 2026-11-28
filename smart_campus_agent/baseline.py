@@ -15,9 +15,9 @@ CANONICAL_BASELINE_COMMAND = (
 )
 CANONICAL_EVALUATION_COMMAND = (
     ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate "
-    "--cases data/cases/u12_evaluation.json "
-    "--output results/u12_evaluation.jsonl "
-    "--summary results/u12_evaluation_summary.json "
+    "--cases data/cases/final_evaluation.json "
+    "--output results/final_evaluation.jsonl "
+    "--summary results/final_evaluation_summary.json "
     "--compare results/u0_baseline.jsonl"
 )
 
