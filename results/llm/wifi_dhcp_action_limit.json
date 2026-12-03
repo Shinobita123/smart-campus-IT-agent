@@ -1,0 +1,194 @@
+{
+  "task": "Restore campus access when Wi-Fi and the IP configuration both need recovery, with only one action allowed.",
+  "terminal_status": "action_limit",
+  "task_success": false,
+  "first_diagnosis": "wifi",
+  "verification": {
+    "passed": false,
+    "percepts": {
+      "wifi_connected": true,
+      "valid_ip": false,
+      "gateway_reachable": null,
+      "dns_working": null,
+      "internet_available": null
+    }
+  },
+  "actions_taken": [
+    "reconnect_wifi"
+  ],
+  "action_count": 1,
+  "total_action_cost": 1,
+  "valid_actions": 1,
+  "valid_action_rate": 1.0,
+  "final_environment_state_for_evaluator": {
+    "wifi_connected": true,
+    "valid_ip": false,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "trace": [
+    {
+      "step": 0,
+      "type": "input",
+      "task": "Restore campus access when Wi-Fi and the IP configuration both need recovery, with only one action allowed.",
+      "initial_environment_state": {
+        "wifi_connected": false,
+        "valid_ip": false,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "note": "Initial truth configures the simulator; agent decisions use percepts only.",
+      "decision_mode": "llm"
+    },
+    {
+      "step": 0,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": false,
+        "valid_ip": null,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      },
+      "available_actions": [
+        {
+          "name": "reconnect_wifi",
+          "description": "Reconnect the simulated device to campus Wi-Fi.",
+          "cost": 1,
+          "effects": {
+            "wifi_connected": true
+          }
+        },
+        {
+          "name": "reset_network_stack",
+          "description": "Reset local simulated network settings.",
+          "cost": 5,
+          "effects": {
+            "wifi_connected": true,
+            "valid_ip": true,
+            "gateway_reachable": true,
+            "dns_working": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "wifi",
+      "explanation": "The device is not connected to Wi-Fi.",
+      "evidence": {
+        "wifi_connected": false
+      }
+    },
+    {
+      "step": 0,
+      "type": "plan",
+      "status": "found",
+      "fault_goal": "wifi",
+      "goal_fact": "wifi_connected",
+      "actions": [
+        "reconnect_wifi"
+      ],
+      "estimated_cost": 1,
+      "expanded_states": 1
+    },
+    {
+      "step": 0,
+      "type": "llm_decision",
+      "status": "fallback_to_ucs",
+      "error": "Could not reach the LLM server: [Errno 11001] getaddrinfo failed.",
+      "fallback_action": "reconnect_wifi"
+    },
+    {
+      "type": "execution",
+      "action": "reconnect_wifi",
+      "valid": true,
+      "cost": 1,
+      "effect_applied": true,
+      "failure_reason": null,
+      "environment_effects": {
+        "wifi_connected": true
+      },
+      "before": {
+        "wifi_connected": false,
+        "valid_ip": false,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "after": {
+        "wifi_connected": true,
+        "valid_ip": false,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "step": 0
+    },
+    {
+      "step": 1,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": false,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      },
+      "available_actions": [
+        {
+          "name": "renew_dhcp",
+          "description": "Request a valid simulated IP configuration.",
+          "cost": 1,
+          "effects": {
+            "valid_ip": true
+          }
+        },
+        {
+          "name": "reset_network_stack",
+          "description": "Reset local simulated network settings.",
+          "cost": 5,
+          "effects": {
+            "wifi_connected": true,
+            "valid_ip": true,
+            "gateway_reachable": true,
+            "dns_working": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "dhcp_ip",
+      "explanation": "The device has not received a valid IP configuration.",
+      "evidence": {
+        "wifi_connected": true,
+        "valid_ip": false
+      }
+    },
+    {
+      "step": 2,
+      "type": "verification",
+      "passed": false,
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": false,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      }
+    },
+    {
+      "step": 3,
+      "type": "terminal",
+      "status": "action_limit",
+      "task_success": false
+    }
+  ]
+}

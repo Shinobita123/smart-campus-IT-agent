@@ -157,12 +157,12 @@ commands = [
     ("Setup", "python -m venv .venv"),
     ("Tests", ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"),
     ("Representative run", ".\\.venv\\Scripts\\python.exe -m smart_campus_agent run --case data/cases/dns_success.json"),
-    ("Evaluation", ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl"),
+    ("Evaluation", ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.json --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json"),
 ]
 for label, command in commands:
     command_rows.append([p(label, "TableCustom"), code(command)])
 story.append(make_table(command_rows, [1.05 * inch, 6.25 * inch], padding=3))
-story.append(p("The test command passed 22 deterministic tests. The manifest retains nine exact inputs. `results/u12_evaluation.jsonl` preserves every raw result and full execution trace.", "SmallCustom"))
+story.append(p("The test command passed 22 deterministic tests. The manifest retains nine exact inputs. `results/u12_evaluation.json` preserves every raw result and full execution trace.", "SmallCustom"))
 story.append(p("Per-case outcomes", "SubsectionCustom"))
 case_rows = [[p("Case", "TableHeadCustom"), p("Terminal status", "TableHeadCustom"), p("Goal", "TableHeadCustom"), p("Actions and cost", "TableHeadCustom")]]
 case_data = [
@@ -237,7 +237,7 @@ for title, detail, background in evidence:
         ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
     ]))
     story.append(KeepTogether([box, Spacer(1, 4)]))
-story.append(p("Full traces: results/u12_evaluation.jsonl. U0 traces: results/u0_baseline.jsonl. Evaluation inputs: data/cases/u12_evaluation.json and its nine case files.", "SmallCustom"))
+story.append(p("Full traces: results/u12_evaluation.json. U0 traces: results/u0_baseline.json. Evaluation inputs: data/cases/u12_evaluation.json and its nine case files.", "SmallCustom"))
 
 story.append(PageBreak())
 
@@ -245,7 +245,7 @@ story.append(PageBreak())
 story.append(p("Interpretation and final-completion plan", "SectionCustom"))
 story.append(p("Variation and limitations", "SubsectionCustom"))
 for item in [
-    "The simulator is deterministic and offline. The evaluation was run twice; both JSONL output hashes and summary hashes were identical. No run-to-run randomness was observed. This does not measure variation in real networks.",
+    "The simulator is deterministic and offline. The evaluation was run twice; both raw result hashes and summary hashes were identical. No run-to-run randomness was observed. This does not measure variation in real networks.",
     "The nine-case sample has one ordinary case per supported fault category. Three paired cases enable a direct U0 comparison, but the broader nine-case metrics are not directly comparable to a nine-case U0 baseline.",
     "Injected recovery failures and action costs are synthetic. A valid action can fail to change state; that is why action effectiveness is reported separately from valid action rate.",
     "Simultaneous faults remain unsupported. The action-limit case and empty-task case deliberately do not meet the success condition. No campus service or real device was tested.",
@@ -272,7 +272,7 @@ for row in [
 ]:
     plan_rows.append([p(row[0], "TableCustom"), p(row[1], "TableCustom")])
 story.append(make_table(plan_rows, [0.7 * inch, 6.6 * inch], padding=4))
-story.append(p("Source evidence is retained in the repository: U0 baseline JSONL and summary; nine U0-HW-12 case inputs; revised JSONL and summary; repeatability hashes; source code and 22 tests.", "SmallCustom"))
+story.append(p("Source evidence is retained in the repository: U0 baseline JSON array and summary; nine U0-HW-12 case inputs; revised JSON array and summary; repeatability hashes; source code and 22 tests.", "SmallCustom"))
 
 
 def build():

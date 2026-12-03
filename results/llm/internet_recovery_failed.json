@@ -1,0 +1,178 @@
+{
+  "task": "Restore upstream Internet service when the only available upstream action fails.",
+  "terminal_status": "recovery_failed",
+  "task_success": false,
+  "first_diagnosis": "internet",
+  "verification": {
+    "passed": false,
+    "percepts": {
+      "wifi_connected": true,
+      "valid_ip": true,
+      "gateway_reachable": true,
+      "dns_working": true,
+      "internet_available": false
+    }
+  },
+  "actions_taken": [
+    "restore_internet"
+  ],
+  "action_count": 1,
+  "total_action_cost": 4,
+  "valid_actions": 1,
+  "valid_action_rate": 1.0,
+  "final_environment_state_for_evaluator": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": false
+  },
+  "trace": [
+    {
+      "step": 0,
+      "type": "input",
+      "task": "Restore upstream Internet service when the only available upstream action fails.",
+      "initial_environment_state": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      },
+      "note": "Initial truth configures the simulator; agent decisions use percepts only.",
+      "decision_mode": "llm"
+    },
+    {
+      "step": 0,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      },
+      "available_actions": [
+        {
+          "name": "restore_internet",
+          "description": "Restore simulated upstream Internet access.",
+          "cost": 4,
+          "effects": {
+            "internet_available": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "internet",
+      "explanation": "There is no Internet connection.",
+      "evidence": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "internet_available": false
+      }
+    },
+    {
+      "step": 0,
+      "type": "plan",
+      "status": "found",
+      "fault_goal": "internet",
+      "goal_fact": "internet_available",
+      "actions": [
+        "restore_internet"
+      ],
+      "estimated_cost": 4,
+      "expanded_states": 1
+    },
+    {
+      "step": 0,
+      "type": "llm_decision",
+      "status": "fallback_to_ucs",
+      "error": "Could not reach the LLM server: [Errno 11001] getaddrinfo failed.",
+      "fallback_action": "restore_internet"
+    },
+    {
+      "type": "execution",
+      "action": "restore_internet",
+      "valid": true,
+      "cost": 4,
+      "effect_applied": false,
+      "failure_reason": "Configured simulated recovery failure.",
+      "environment_effects": {
+        "internet_available": true
+      },
+      "before": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      },
+      "after": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      },
+      "step": 0
+    },
+    {
+      "step": 1,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      },
+      "available_actions": []
+    },
+    {
+      "step": 1,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "internet",
+      "explanation": "There is no Internet connection.",
+      "evidence": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "internet_available": false
+      }
+    },
+    {
+      "step": 1,
+      "type": "plan",
+      "status": "no_plan",
+      "fault_goal": "internet",
+      "goal_fact": "internet_available",
+      "actions": [],
+      "estimated_cost": null,
+      "expanded_states": 0
+    },
+    {
+      "step": 2,
+      "type": "verification",
+      "passed": false,
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": false
+      }
+    },
+    {
+      "step": 3,
+      "type": "terminal",
+      "status": "recovery_failed",
+      "task_success": false
+    }
+  ]
+}

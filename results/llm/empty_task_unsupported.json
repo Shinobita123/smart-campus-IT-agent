@@ -1,0 +1,25 @@
+{
+  "task": "",
+  "terminal_status": "unsupported_input",
+  "task_success": false,
+  "first_diagnosis": "invalid_input",
+  "verification": {
+    "passed": false,
+    "percepts": {}
+  },
+  "actions_taken": [],
+  "action_count": 0,
+  "total_action_cost": 0,
+  "valid_actions": 0,
+  "valid_action_rate": null,
+  "final_environment_state_for_evaluator": null,
+  "trace": [
+    {
+      "step": 0,
+      "type": "terminal",
+      "status": "unsupported_input",
+      "reason": "Task must be a non-empty string.",
+      "task_success": false
+    }
+  ]
+}

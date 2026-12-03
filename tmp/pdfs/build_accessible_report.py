@@ -151,9 +151,9 @@ table(["Purpose", "Exact command"], [
     ("Setup", "python -m venv .venv"),
     ("Tests", r".\.venv\Scripts\python.exe -m unittest discover -s tests -v"),
     ("Representative run", r".\.venv\Scripts\python.exe -m smart_campus_agent run --case data/cases/dns_success.json"),
-    ("Evaluation", r".\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl"),
+    ("Evaluation", r".\.venv\Scripts\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.json --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json"),
 ], widths=[1.25, 5.9], font_size=7.4)
-p("The test command passed 22 deterministic tests. The manifest retains nine exact inputs. results/u12_evaluation.jsonl preserves every raw result and full execution trace.")
+p("The test command passed 22 deterministic tests. The manifest retains nine exact inputs. results/u12_evaluation.json preserves every raw result and full execution trace.")
 doc.add_heading("Per-case outcomes", level=2)
 table(["Case", "Terminal status", "Goal", "Actions and cost"], [
     ("DNS success", "success", "Yes", "repair_dns / 1"),
@@ -204,13 +204,13 @@ doc.add_heading("Limited: action budget", level=3)
 p("Wi-Fi was down and the IP fact was initially unobservable. The agent reconnected Wi-Fi at cost 1, then observed valid_ip=false. With max_actions=1 it stopped as action_limit; verification failed.")
 doc.add_heading("Unsupported: simultaneous faults", level=3)
 p("With DNS=false and Internet=false while gateway=true, the logic rules returned multiple_faults. The agent executed zero actions and terminated as unsupported_multiple_faults; verification correctly remained false.")
-p("Full traces: results/u12_evaluation.jsonl. U0 traces: results/u0_baseline.jsonl. Evaluation inputs: data/cases/u12_evaluation.json and its nine case files.")
+p("Full traces: results/u12_evaluation.json. U0 traces: results/u0_baseline.json. Evaluation inputs: data/cases/u12_evaluation.json and its nine case files.")
 
 # PAGE 4
 doc.add_page_break()
 doc.add_heading("Interpretation and final-completion plan", level=1)
 doc.add_heading("Variation and limitations", level=2)
-bullet("The simulator is deterministic and offline. The evaluation was run twice; both JSONL output hashes and summary hashes were identical. No run-to-run randomness was observed. This does not measure variation in real networks.")
+bullet("The simulator is deterministic and offline. The evaluation was run twice; both raw result hashes and summary hashes were identical. No run-to-run randomness was observed. This does not measure variation in real networks.")
 bullet("The nine-case sample has one ordinary case per supported fault category. Three paired cases enable a direct U0 comparison, but the broader nine-case metrics are not directly comparable to a nine-case U0 baseline.")
 bullet("Injected recovery failures and action costs are synthetic. A valid action can fail to change state; that is why action effectiveness is reported separately from valid action rate.")
 bullet("Simultaneous faults remain unsupported. The action-limit case and empty-task case deliberately do not meet the success condition. No campus service or real device was tested.")
@@ -229,7 +229,7 @@ table(["Priority", "Remaining work"], [
     ("3", "Keep simultaneous-fault handling explicitly unsupported unless a tested rule and plan are added."),
     ("4", "Update the final report and presentation with the 15-case evidence and choose the final U0-HW-13 recommendation."),
 ], widths=[.8, 6.35], font_size=8)
-p("Source evidence is retained in the repository: U0 baseline JSONL and summary; nine U0-HW-12 case inputs; revised JSONL and summary; repeatability hashes; source code and 22 tests.")
+p("Source evidence is retained in the repository: U0 baseline JSON array and summary; nine U0-HW-12 case inputs; revised JSON array and summary; repeatability hashes; source code and 22 tests.")
 
 doc.core_properties.title = "Smart Campus IT Troubleshooting Agent - Project Evaluation"
 doc.core_properties.subject = "U0-HW-12 refinement and repeatable evaluation"

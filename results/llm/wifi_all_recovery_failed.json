@@ -1,0 +1,266 @@
+{
+  "task": "Restore Wi-Fi when both reconnection and local stack reset fail.",
+  "terminal_status": "recovery_failed",
+  "task_success": false,
+  "first_diagnosis": "wifi",
+  "verification": {
+    "passed": false,
+    "percepts": {
+      "wifi_connected": false,
+      "valid_ip": null,
+      "gateway_reachable": null,
+      "dns_working": null,
+      "internet_available": null
+    }
+  },
+  "actions_taken": [
+    "reconnect_wifi",
+    "reset_network_stack"
+  ],
+  "action_count": 2,
+  "total_action_cost": 6,
+  "valid_actions": 2,
+  "valid_action_rate": 1.0,
+  "final_environment_state_for_evaluator": {
+    "wifi_connected": false,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "trace": [
+    {
+      "step": 0,
+      "type": "input",
+      "task": "Restore Wi-Fi when both reconnection and local stack reset fail.",
+      "initial_environment_state": {
+        "wifi_connected": false,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "note": "Initial truth configures the simulator; agent decisions use percepts only.",
+      "decision_mode": "llm"
+    },
+    {
+      "step": 0,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": false,
+        "valid_ip": null,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      },
+      "available_actions": [
+        {
+          "name": "reconnect_wifi",
+          "description": "Reconnect the simulated device to campus Wi-Fi.",
+          "cost": 1,
+          "effects": {
+            "wifi_connected": true
+          }
+        },
+        {
+          "name": "reset_network_stack",
+          "description": "Reset local simulated network settings.",
+          "cost": 5,
+          "effects": {
+            "wifi_connected": true,
+            "valid_ip": true,
+            "gateway_reachable": true,
+            "dns_working": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "wifi",
+      "explanation": "The device is not connected to Wi-Fi.",
+      "evidence": {
+        "wifi_connected": false
+      }
+    },
+    {
+      "step": 0,
+      "type": "plan",
+      "status": "found",
+      "fault_goal": "wifi",
+      "goal_fact": "wifi_connected",
+      "actions": [
+        "reconnect_wifi"
+      ],
+      "estimated_cost": 1,
+      "expanded_states": 1
+    },
+    {
+      "step": 0,
+      "type": "llm_decision",
+      "status": "fallback_to_ucs",
+      "error": "Could not reach the LLM server: [Errno 11001] getaddrinfo failed.",
+      "fallback_action": "reconnect_wifi"
+    },
+    {
+      "type": "execution",
+      "action": "reconnect_wifi",
+      "valid": true,
+      "cost": 1,
+      "effect_applied": false,
+      "failure_reason": "Configured simulated recovery failure.",
+      "environment_effects": {
+        "wifi_connected": true
+      },
+      "before": {
+        "wifi_connected": false,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "after": {
+        "wifi_connected": false,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "step": 0
+    },
+    {
+      "step": 1,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": false,
+        "valid_ip": null,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      },
+      "available_actions": [
+        {
+          "name": "reset_network_stack",
+          "description": "Reset local simulated network settings.",
+          "cost": 5,
+          "effects": {
+            "wifi_connected": true,
+            "valid_ip": true,
+            "gateway_reachable": true,
+            "dns_working": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "wifi",
+      "explanation": "The device is not connected to Wi-Fi.",
+      "evidence": {
+        "wifi_connected": false
+      }
+    },
+    {
+      "step": 1,
+      "type": "plan",
+      "status": "found",
+      "fault_goal": "wifi",
+      "goal_fact": "wifi_connected",
+      "actions": [
+        "reset_network_stack"
+      ],
+      "estimated_cost": 5,
+      "expanded_states": 1
+    },
+    {
+      "step": 1,
+      "type": "llm_decision",
+      "status": "fallback_to_ucs",
+      "error": "Could not reach the LLM server: [Errno 11001] getaddrinfo failed.",
+      "fallback_action": "reset_network_stack"
+    },
+    {
+      "type": "execution",
+      "action": "reset_network_stack",
+      "valid": true,
+      "cost": 5,
+      "effect_applied": false,
+      "failure_reason": "Configured simulated recovery failure.",
+      "environment_effects": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true
+      },
+      "before": {
+        "wifi_connected": false,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "after": {
+        "wifi_connected": false,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": true,
+        "internet_available": true
+      },
+      "step": 1
+    },
+    {
+      "step": 2,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": false,
+        "valid_ip": null,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      },
+      "available_actions": []
+    },
+    {
+      "step": 2,
+      "type": "diagnosis",
+      "status": "diagnosed",
+      "fault": "wifi",
+      "explanation": "The device is not connected to Wi-Fi.",
+      "evidence": {
+        "wifi_connected": false
+      }
+    },
+    {
+      "step": 2,
+      "type": "plan",
+      "status": "no_plan",
+      "fault_goal": "wifi",
+      "goal_fact": "wifi_connected",
+      "actions": [],
+      "estimated_cost": null,
+      "expanded_states": 0
+    },
+    {
+      "step": 3,
+      "type": "verification",
+      "passed": false,
+      "percepts": {
+        "wifi_connected": false,
+        "valid_ip": null,
+        "gateway_reachable": null,
+        "dns_working": null,
+        "internet_available": null
+      }
+    },
+    {
+      "step": 4,
+      "type": "terminal",
+      "status": "recovery_failed",
+      "task_success": false
+    }
+  ]
+}
