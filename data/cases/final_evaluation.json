@@ -1,6 +1,6 @@
 {
-  "evaluation_id": "u0-hw13-final-agent",
-  "description": "Nineteen deterministic environment runs: three scenarios for each of five single-fault categories, a cascading recovery path, and unsupported or budget-limited cases.",
+  "evaluation_id": "u0-hw13-final-agent-30",
+  "description": "Thirty deterministic environment runs: the retained 19-case set, four additional cascade and DNS recovery scenarios, and seven recovery-budget cases.",
   "cases": [
     "data/cases/dns_success.json",
     "data/cases/wifi_success.json",
@@ -20,6 +20,17 @@
     "data/cases/wifi_dhcp_cascading_success.json",
     "data/cases/multiple_faults_unsupported.json",
     "data/cases/wifi_dhcp_action_limit.json",
-    "data/cases/empty_task_unsupported.json"
+    "data/cases/empty_task_unsupported.json",
+    "data/cases/wifi_dhcp_gateway_cascade.json",
+    "data/cases/gateway_dns_cascade.json",
+    "data/cases/gateway_internet_cascade.json",
+    "data/cases/dns_switch_failure_recovery.json",
+    "data/cases/wifi_recovery_action_limit.json",
+    "data/cases/dhcp_recovery_action_limit.json",
+    "data/cases/gateway_recovery_action_limit.json",
+    "data/cases/dns_recovery_action_limit.json",
+    "data/cases/internet_recovery_action_limit.json",
+    "data/cases/wifi_dhcp_gateway_cascade_fallback.json",
+    "data/cases/dns_recovery_exact_action_limit.json"
   ]
 }

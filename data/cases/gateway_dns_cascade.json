@@ -1,0 +1,16 @@
+{
+  "case_id": "gateway_dns_cascade",
+  "case_type": "hidden_dns_fault_after_gateway_recovery",
+  "task": "Restore the gateway connection and then repair the DNS fault that becomes testable afterward.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": false,
+    "dns_working": false,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "gateway",
+  "expected_success": true,
+  "max_actions": 8
+}

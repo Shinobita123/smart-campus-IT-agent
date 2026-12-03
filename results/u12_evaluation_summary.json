@@ -31,8 +31,8 @@
     "average_actions_per_case": "executed actions / all cases; lower is more efficient when success is maintained",
     "average_search_states_expanded": "UCS states expanded / all cases; lower is less search effort"
   },
-  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl",
-  "evidence_note": "Each JSONL record retains the exact case input, full raw result, and execution trace.",
+  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.json --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json",
+  "evidence_note": "Each entry in the JSON array retains the exact case input, full raw result, and execution trace.",
   "baseline_comparison": {
     "matched_case_count": 3,
     "matched_cases": [

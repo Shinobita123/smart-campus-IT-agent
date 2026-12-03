@@ -11,14 +11,14 @@ from .environment import NetworkState
 CANONICAL_BASELINE_COMMAND = (
     ".\\.venv\\Scripts\\python.exe -m smart_campus_agent baseline "
     "--cases data/cases/baseline.json "
-    "--output results/u0_baseline.jsonl --summary results/u0_baseline_summary.json"
+    "--output results/u0_baseline.json --summary results/u0_baseline_summary.json"
 )
 CANONICAL_EVALUATION_COMMAND = (
     ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate "
     "--cases data/cases/final_evaluation.json "
-    "--output results/final_evaluation.jsonl "
+    "--output results/final_evaluation.json "
     "--summary results/final_evaluation_summary.json "
-    "--compare results/u0_baseline.jsonl"
+    "--compare results/u0_baseline.json"
 )
 
 
@@ -152,12 +152,12 @@ def run_baseline(
         },
         "measurement_command": measurement_command,
         "evidence_note": (
-            "Each JSONL record retains the exact case input, full raw result, "
-            "and execution trace."
+            "Each entry in the JSON array retains the exact case input, full raw "
+            "result, and execution trace."
         ),
     }
     if compare_path is not None:
-        old_records = read_jsonl(compare_path)
+        old_records = read_records(compare_path)
         summary["baseline_comparison"] = compare_records(old_records, records)
     return records, summary
 
@@ -209,15 +209,27 @@ def _agent_input(case: dict) -> dict:
     }
 
 
-def read_jsonl(path: str | Path) -> list[dict]:
-    records = []
-    with Path(path).open("r", encoding="utf-8") as stream:
-        for line_number, line in enumerate(stream, start=1):
+def read_records(path: str | Path) -> list[dict]:
+    """Read a JSON array, a single JSON record, or legacy line-delimited records."""
+    content = Path(path).read_text(encoding="utf-8")
+    if not content.strip():
+        return []
+
+    try:
+        parsed = json.loads(content)
+    except json.JSONDecodeError:
+        records = []
+        for line_number, line in enumerate(content.splitlines(), start=1):
             if line.strip():
                 try:
                     records.append(json.loads(line))
                 except json.JSONDecodeError as exc:
-                    raise ValueError(f"Invalid JSONL at {path}:{line_number}") from exc
+                    raise ValueError(f"Invalid JSON results at {path}:{line_number}") from exc
+    else:
+        records = parsed if isinstance(parsed, list) else [parsed]
+
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError(f"Expected JSON objects in results file: {path}")
     return records
 
 
@@ -276,12 +288,14 @@ def compare_records(old_records: list[dict], new_records: list[dict]) -> dict[st
     }
 
 
-def write_jsonl(path: str | Path, records: list[dict]) -> None:
+def write_records(path: str | Path, records: list[dict]) -> None:
+    """Write result records as a readable JSON array."""
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w", encoding="utf-8", newline="\n") as stream:
-        for record in records:
-            stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    output.write_text(
+        json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def write_summary(path: str | Path, summary: dict) -> None:

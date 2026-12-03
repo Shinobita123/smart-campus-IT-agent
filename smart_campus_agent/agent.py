@@ -1,17 +1,21 @@
-"""Application-controlled loop joining diagnosis, UCS, and the simulator."""
+"""Application-controlled loop joining diagnosis, action selection, and simulation."""
 
 from dataclasses import asdict
 
 from .diagnosis import diagnose
 from .environment import NetworkState, SimulatedNetwork
+from .llm_client import LLMClientError, choose_action
 from .planner import uniform_cost_search
 
 
 class TroubleshootingAgent:
-    def __init__(self, max_actions: int = 8):
+    def __init__(self, max_actions: int = 8, decision_mode: str = "ucs"):
         if max_actions < 1:
             raise ValueError("max_actions must be at least 1")
+        if decision_mode not in {"ucs", "llm"}:
+            raise ValueError("decision_mode must be 'ucs' or 'llm'")
         self.max_actions = max_actions
+        self.decision_mode = decision_mode
 
     def run(
         self,
@@ -37,6 +41,8 @@ class TroubleshootingAgent:
                 "note": "Initial truth configures the simulator; agent decisions use percepts only.",
             }
         ]
+        if self.decision_mode == "llm":
+            trace[0]["decision_mode"] = "llm"
         selected_actions: list[dict] = []
         first_diagnosis: str | None = None
         terminal_status = "action_limit"
@@ -123,6 +129,37 @@ class TroubleshootingAgent:
                 break
 
             selected_action = plan.actions[0]
+            if self.decision_mode == "llm":
+                action_options = [
+                    {
+                        "name": action,
+                        "description": SimulatedNetwork.ACTION_DESCRIPTIONS[action],
+                        "cost": SimulatedNetwork.ACTION_COSTS[action],
+                        "effects": SimulatedNetwork.ACTION_EFFECTS[action],
+                    }
+                    for action in available_actions
+                ]
+                try:
+                    decision = choose_action(percepts, diagnosis.fault, action_options)
+                    selected_action = decision["action"]
+                    trace.append(
+                        {
+                            "step": turn,
+                            "type": "llm_decision",
+                            "status": "selected",
+                            **decision,
+                        }
+                    )
+                except LLMClientError as exc:
+                    trace.append(
+                        {
+                            "step": turn,
+                            "type": "llm_decision",
+                            "status": "fallback_to_ucs",
+                            "error": str(exc),
+                            "fallback_action": selected_action,
+                        }
+                    )
             if selected_action not in available_actions:
                 terminal_status = "invalid_plan"
                 trace.append(

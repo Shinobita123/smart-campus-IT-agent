@@ -23,6 +23,6 @@
     "average_action_cost_per_case": "sum of action costs / all cases, including zero-action cases",
     "verification_accuracy": "terminal verification matching evaluator ground truth / all cases"
   },
-  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent baseline --cases data/cases/baseline.json --output results/u0_baseline.jsonl --summary results/u0_baseline_summary.json",
-  "evidence_note": "Each JSONL record retains the exact case input, full raw result, and execution trace."
+  "measurement_command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent baseline --cases data/cases/baseline.json --output results/u0_baseline.json --summary results/u0_baseline_summary.json",
+  "evidence_note": "The archived U0 diagnostic explanation strings were translated into English; case inputs, actions, environment states, terminal outcomes, and numerical results were preserved."
 }

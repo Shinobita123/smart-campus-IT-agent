@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_recovery_action_limit",
+  "case_type": "single_fault_recovery_action_limit",
+  "task": "Reconnect to Wi-Fi when the reconnect attempt fails and the action limit is one.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["reconnect_wifi"],
+  "expected_diagnosis": "wifi",
+  "expected_success": false,
+  "max_actions": 1
+}

@@ -1,9 +1,10 @@
 {
-  "command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.jsonl --summary results/u12_evaluation_summary.json --compare results/u0_baseline.jsonl",
-  "raw_jsonl_sha256_first": "70A6ED9FA1E153C2EF04986285E1B69C1B00F2252538E160663A103DF755BCAE",
-  "raw_jsonl_sha256_rerun": "70A6ED9FA1E153C2EF04986285E1B69C1B00F2252538E160663A103DF755BCAE",
-  "raw_jsonl_identical": true,
-  "summary_sha256_first": "42320B90E87FA3A521D7E7DE2D3623D75283B9782D56CD52F23C55D614FC5781",
-  "summary_sha256_rerun": "42320B90E87FA3A521D7E7DE2D3623D75283B9782D56CD52F23C55D614FC5781",
-  "summary_identical": true
+  "command": ".\\.venv\\Scripts\\python.exe -m smart_campus_agent evaluate --cases data/cases/u12_evaluation.json --output results/u12_evaluation.json --summary results/u12_evaluation_summary.json --compare results/u0_baseline.json",
+  "summary_sha256_first": "C8D200BFA9233C2C6077BD6C998A5560F8132E69D848BD552937ADC329B06515",
+  "summary_sha256_rerun": "C8D200BFA9233C2C6077BD6C998A5560F8132E69D848BD552937ADC329B06515",
+  "summary_identical": true,
+  "raw_json_sha256_first": "DAAB4C2D5FB46A86646F68AB378F769D41D31832C29EA4F07FAE806740FC7E26",
+  "raw_json_sha256_rerun": "DAAB4C2D5FB46A86646F68AB378F769D41D31832C29EA4F07FAE806740FC7E26",
+  "raw_json_identical": true,
+  "conversion_note": "Existing case records and traces were reformatted as a JSON array; the saved repeatability hashes now match the converted files."
 }

@@ -1,0 +1,16 @@
+{
+  "case_id": "gateway_recovery_action_limit",
+  "case_type": "single_fault_recovery_action_limit",
+  "task": "Restore gateway reachability when the repair attempt fails and the action limit is one.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": false,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["restore_gateway"],
+  "expected_diagnosis": "gateway",
+  "expected_success": false,
+  "max_actions": 1
+}

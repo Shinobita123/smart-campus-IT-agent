@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_dhcp_gateway_cascade",
+  "case_type": "three_stage_cascading_recovery",
+  "task": "Restore Wi-Fi, then recover the IP configuration and gateway connection revealed by the upstream repairs.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": false,
+    "gateway_reachable": false,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "wifi",
+  "expected_success": true,
+  "max_actions": 8
+}

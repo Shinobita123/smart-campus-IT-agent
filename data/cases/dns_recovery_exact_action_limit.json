@@ -1,0 +1,16 @@
+{
+  "case_id": "dns_recovery_exact_action_limit",
+  "case_type": "single_fault_exact_budget_success",
+  "task": "Restore DNS after the direct repair fails, using the alternate resolver on the final permitted action.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": false,
+    "internet_available": true
+  },
+  "failed_actions": ["repair_dns"],
+  "expected_diagnosis": "dns",
+  "expected_success": true,
+  "max_actions": 2
+}

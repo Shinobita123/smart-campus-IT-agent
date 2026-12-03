@@ -13,12 +13,12 @@ RULES = [
     (
         "wifi",
         {"wifi_connected": False},
-        "Thiết bị chưa kết nối Wi-Fi.",
+        "The device is not connected to Wi-Fi.",
     ),
     (
         "dhcp_ip",
         {"wifi_connected": True, "valid_ip": False},
-        "Thiết bị chưa nhận được cấu hình IP hợp lệ.",
+        "The device has not received a valid IP configuration.",
     ),
     (
         "gateway",
@@ -27,7 +27,7 @@ RULES = [
             "valid_ip": True,
             "gateway_reachable": False,
         },
-        "Không thể kết nối đến gateway.",
+        "The gateway cannot be reached.",
     ),
     (
         "dns",
@@ -37,7 +37,7 @@ RULES = [
             "gateway_reachable": True,
             "dns_working": False,
         },
-        "DNS không phân giải được tên miền.",
+        "DNS cannot resolve the domain name.",
     ),
     (
         "internet",
@@ -47,7 +47,7 @@ RULES = [
             "gateway_reachable": True,
             "internet_available": False,
         },
-        "Không có kết nối Internet.",
+        "There is no Internet connection.",
     ),
 ]
 
@@ -62,13 +62,13 @@ PERCEPT_KEYS = {
 
 def diagnose(percepts: dict[str, bool | None]) -> Diagnosis:
     if not isinstance(percepts, dict):
-        return Diagnosis("invalid_input", None, "Percepts phải là dictionary.", {})
+        return Diagnosis("invalid_input", None, "Percepts must be a dictionary.", {})
 
     if set(percepts) != PERCEPT_KEYS:
         return Diagnosis(
             "invalid_input",
             None,
-            "Percepts thiếu hoặc có trường không được hỗ trợ.",
+            "Percepts are missing required fields or contain unsupported fields.",
             dict(percepts),
         )
 
@@ -77,7 +77,7 @@ def diagnose(percepts: dict[str, bool | None]) -> Diagnosis:
         return Diagnosis(
             "invalid_input",
             None,
-            "Giá trị percept phải là True, False hoặc None.",
+            "Percept values must be True, False, or None.",
             dict(percepts),
         )
 
@@ -91,7 +91,7 @@ def diagnose(percepts: dict[str, bool | None]) -> Diagnosis:
         return Diagnosis(
             "multiple_faults",
             None,
-            "Có dấu hiệu của nhiều lỗi cùng lúc; cần xử lý rõ trường hợp này.",
+            "Multiple faults are indicated at the same time; this case requires explicit handling.",
             dict(percepts),
         )
 
@@ -104,13 +104,13 @@ def diagnose(percepts: dict[str, bool | None]) -> Diagnosis:
         return Diagnosis(
             "healthy",
             None,
-            "Các kiểm tra đều thành công; không phát hiện lỗi mạng.",
+            "All checks passed; no network fault was detected.",
             dict(percepts),
         )
 
     return Diagnosis(
         "inconclusive",
         None,
-        "Chưa đủ thông tin để chẩn đoán lỗi được hỗ trợ.",
+        "There is not enough information to diagnose a supported fault.",
         dict(percepts),
     )

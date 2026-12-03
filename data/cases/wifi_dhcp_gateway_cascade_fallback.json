@@ -1,0 +1,16 @@
+{
+  "case_id": "wifi_dhcp_gateway_cascade_fallback",
+  "case_type": "cascading_recovery_with_failed_action",
+  "task": "Recover Wi-Fi, continue through a failed DHCP renewal, and restore connectivity with the local stack reset.",
+  "initial_state": {
+    "wifi_connected": false,
+    "valid_ip": false,
+    "gateway_reachable": false,
+    "dns_working": true,
+    "internet_available": true
+  },
+  "failed_actions": ["renew_dhcp"],
+  "expected_diagnosis": "wifi",
+  "expected_success": true,
+  "max_actions": 8
+}

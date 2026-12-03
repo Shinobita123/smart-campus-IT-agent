@@ -1,0 +1,16 @@
+{
+  "case_id": "dns_recovery_action_limit",
+  "case_type": "single_fault_recovery_action_limit",
+  "task": "Repair DNS when the direct repair fails and the action limit is one.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": false,
+    "internet_available": true
+  },
+  "failed_actions": ["repair_dns"],
+  "expected_diagnosis": "dns",
+  "expected_success": false,
+  "max_actions": 1
+}

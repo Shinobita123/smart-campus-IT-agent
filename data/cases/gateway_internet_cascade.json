@@ -1,0 +1,16 @@
+{
+  "case_id": "gateway_internet_cascade",
+  "case_type": "hidden_internet_fault_after_gateway_recovery",
+  "task": "Restore gateway reachability and then restore upstream Internet access if the follow-up check reveals an outage.",
+  "initial_state": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": false,
+    "dns_working": true,
+    "internet_available": false
+  },
+  "failed_actions": [],
+  "expected_diagnosis": "gateway",
+  "expected_success": true,
+  "max_actions": 8
+}

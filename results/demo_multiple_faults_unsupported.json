@@ -1,0 +1,123 @@
+{
+  "task": "Diagnose a device with more than one simultaneous network fault.",
+  "terminal_status": "unsupported_multiple_faults",
+  "task_success": false,
+  "first_diagnosis": "multiple_faults",
+  "verification": {
+    "passed": false,
+    "percepts": {
+      "wifi_connected": true,
+      "valid_ip": true,
+      "gateway_reachable": true,
+      "dns_working": false,
+      "internet_available": false
+    }
+  },
+  "actions_taken": [],
+  "action_count": 0,
+  "total_action_cost": 0,
+  "valid_actions": 0,
+  "valid_action_rate": null,
+  "final_environment_state_for_evaluator": {
+    "wifi_connected": true,
+    "valid_ip": true,
+    "gateway_reachable": true,
+    "dns_working": false,
+    "internet_available": false
+  },
+  "trace": [
+    {
+      "step": 0,
+      "type": "input",
+      "task": "Diagnose a device with more than one simultaneous network fault.",
+      "initial_environment_state": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": false,
+        "internet_available": false
+      },
+      "note": "Initial truth configures the simulator; agent decisions use percepts only."
+    },
+    {
+      "step": 0,
+      "type": "perception",
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": false,
+        "internet_available": false
+      },
+      "available_actions": [
+        {
+          "name": "repair_dns",
+          "description": "Restore simulated DNS resolution.",
+          "cost": 1,
+          "effects": {
+            "dns_working": true
+          }
+        },
+        {
+          "name": "switch_dns_server",
+          "description": "Use an alternate simulated campus DNS resolver.",
+          "cost": 2,
+          "effects": {
+            "dns_working": true
+          }
+        },
+        {
+          "name": "restore_internet",
+          "description": "Restore simulated upstream Internet access.",
+          "cost": 4,
+          "effects": {
+            "internet_available": true
+          }
+        },
+        {
+          "name": "reset_network_stack",
+          "description": "Reset local simulated network settings.",
+          "cost": 5,
+          "effects": {
+            "wifi_connected": true,
+            "valid_ip": true,
+            "gateway_reachable": true,
+            "dns_working": true
+          }
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "type": "diagnosis",
+      "status": "multiple_faults",
+      "fault": null,
+      "explanation": "Multiple faults are indicated at the same time; this case requires explicit handling.",
+      "evidence": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": false,
+        "internet_available": false
+      }
+    },
+    {
+      "step": 1,
+      "type": "verification",
+      "passed": false,
+      "percepts": {
+        "wifi_connected": true,
+        "valid_ip": true,
+        "gateway_reachable": true,
+        "dns_working": false,
+        "internet_available": false
+      }
+    },
+    {
+      "step": 2,
+      "type": "terminal",
+      "status": "unsupported_multiple_faults",
+      "task_success": false
+    }
+  ]
+}
